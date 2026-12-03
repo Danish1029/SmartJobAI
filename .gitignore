@@ -1,0 +1,41 @@
+﻿# Maven build output
+target/
+out/
+
+# Logs
+logs/
+*.log
+
+# Test reports
+allure-results/
+allure-report/
+test-output/
+surefire-reports/
+
+# Screenshots and generated files
+screenshots/
+target/screenshots/
+
+# IDE files
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*credentials*.json
+*secret*.json
+
+# Temporary files
+*.tmp
+*.bak

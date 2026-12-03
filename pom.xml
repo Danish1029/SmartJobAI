@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    SmartJob AI - Maven Project Configuration
+
+    This file manages:
+    1. Project identification.
+    2. Java version.
+    3. External library dependencies.
+    4. Maven compilation.
+    5. Test execution through TestNG and Cucumber.
+-->
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- Defines the Maven POM model version. -->
+    <modelVersion>4.0.0</modelVersion>
+
+
+    <!-- ================================================= -->
+    <!-- 1. PROJECT INFORMATION                            -->
+    <!-- ================================================= -->
+
+    <!-- Unique organization or project group identifier. -->
+    <groupId>com.smartjobai</groupId>
+
+    <!-- Project name used by Maven. -->
+    <artifactId>smartjob-ai</artifactId>
+
+    <!-- Current project version. SNAPSHOT indicates development. -->
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- Packaging type. -->
+    <packaging>jar</packaging>
+
+
+    <!-- ================================================= -->
+    <!-- 2. PROJECT PROPERTIES                              -->
+    <!-- ================================================= -->
+
+    <properties>
+
+        <!-- Java source and target compatibility. -->
+        <maven.compiler.release>17</maven.compiler.release>
+
+<!-- Default TestNG suite file. Can be overridden from Maven command line. -->
+<suiteXmlFile>testng.xml</suiteXmlFile>
+
+        <!-- Encoding used for source files and resources. -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Selenium version. -->
+        <selenium.version>4.43.0</selenium.version>
+
+        <!-- TestNG version. -->
+        <testng.version>7.12.0</testng.version>
+
+        <!-- Cucumber version. -->
+        <cucumber.version>7.27.2</cucumber.version>
+
+        <!-- Log4j2 version. -->
+        <log4j.version>2.24.3</log4j.version>
+
+        <!-- Jackson JSON processing version. -->
+        <jackson.version>2.19.2</jackson.version>
+
+    </properties>
+
+
+    <!-- ================================================= -->
+    <!-- 3. PROJECT DEPENDENCIES                            -->
+    <!-- ================================================= -->
+
+    <dependencies>
+
+        <!-- ============================================= -->
+        <!-- SELENIUM WEB AUTOMATION                       -->
+        <!-- ============================================= -->
+
+        <!--
+            Selenium Java provides:
+            WebDriver, WebElement, By, ChromeDriver,
+            FirefoxDriver, EdgeDriver, Actions,
+            WebDriverWait and other Selenium classes.
+
+            Required by our main automation framework.
+        -->
+
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- CUCUMBER BDD FRAMEWORK                        -->
+        <!-- ============================================= -->
+
+        <!--
+            Provides Cucumber annotations and functionality:
+            @Given, @When, @Then, @Before and @After.
+
+            Test scope means it is required only during testing.
+        -->
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+
+        <!--
+            Integrates Cucumber with TestNG.
+
+            Allows TestNG to execute Cucumber scenarios
+            through AbstractTestNGCucumberTests.
+        -->
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- TESTNG FRAMEWORK                              -->
+        <!-- ============================================= -->
+
+        <!--
+            Provides:
+            @Test, @BeforeMethod, @AfterMethod,
+            Assert, DataProvider, Listeners and
+            parallel test execution capabilities.
+        -->
+
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- LOG4J2 LOGGING FRAMEWORK                      -->
+        <!-- ============================================= -->
+
+        <!--
+            Log4j API provides logging interfaces:
+            Logger, LogManager, INFO, ERROR, DEBUG, etc.
+        -->
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+
+        <!--
+            Log4j Core provides the actual logging implementation.
+
+            It handles console output, file logging,
+            log levels and log formatting.
+        -->
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+
+        <!--
+            SLF4J 2.x to Log4j2 provider.
+
+            This connects libraries using SLF4J logging
+            to our Log4j2 implementation.
+
+            It also addresses the missing SLF4J provider
+            warning observed in the earlier execution.
+        -->
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- JACKSON JSON PROCESSING                       -->
+        <!-- ============================================= -->
+
+        <!--
+            Jackson converts Java objects into JSON
+            and JSON data into Java objects.
+
+            Example:
+            JobListing object <-> JSON representation.
+
+            Useful for job API responses and data storage.
+        -->
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+        
+        <dependency>
+    <groupId>com.mysql</groupId>
+    <artifactId>mysql-connector-j</artifactId>
+    <version>26.10.0</version>
+</dependency>
+
+    </dependencies>
+
+
+    <!-- ================================================= -->
+    <!-- 4. MAVEN BUILD CONFIGURATION                       -->
+    <!-- ================================================= -->
+
+    <build>
+
+        <plugins>
+
+
+            <!-- ========================================= -->
+            <!-- MAVEN COMPILER PLUGIN                     -->
+            <!-- ========================================= -->
+
+            <!--
+                Compiles Java source code.
+
+                Java release 17 ensures compatibility
+                with our selected Java version.
+            -->
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-compiler-plugin</artifactId>
+
+                <version>3.14.0</version>
+
+                <configuration>
+
+                    <release>17</release>
+
+                    <encoding>UTF-8</encoding>
+
+                </configuration>
+
+            </plugin>
+
+
+            <!-- ========================================= -->
+            <!-- MAVEN SUREFIRE PLUGIN                     -->
+            <!-- ========================================= -->
+
+            <!--
+                Executes automated tests through Maven.
+
+                It reads testng.xml and starts the
+                TestNG suite containing our Cucumber runner.
+            -->
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-surefire-plugin</artifactId>
+
+                <version>3.5.3</version>
+
+                <configuration>
+
+                    <!-- TestNG suite configuration file. -->
+                    <suiteXmlFiles>
+
+                     <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
+
+						</suiteXmlFiles>
+
+
+                    <!--
+                        Reduces unnecessary Cucumber publishing
+                        messages in the console.
+                    -->
+
+                    <systemPropertyVariables>
+
+                        <cucumber.publish.quiet>true</cucumber.publish.quiet>
+
+                    </systemPropertyVariables>
+
+
+                    <!-- Display complete test failure information. -->
+                    <trimStackTrace>false</trimStackTrace>
+
+                </configuration>
+
+            </plugin>
+
+
+        </plugins>
+
+    </build>
+
+</project>
