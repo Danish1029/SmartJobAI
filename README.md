@@ -1,308 +1,173 @@
-# 🚀 SmartJob AI
-### Intelligent Job Discovery, Matching & Application Automation Platform
+<div align="center">
 
-**SmartJob AI** is an ambitious AI-powered job discovery and application automation platform designed to simplify and streamline the job search process.
+# SmartJob AI
 
-The long-term vision is to build a cloud-based intelligent assistant that searches across multiple job portals, analyzes job descriptions, identifies relevant opportunities, evaluates candidate-job compatibility, and assists with application workflows through a centralized platform.
+**A Java-first automation foundation for an AI-assisted job discovery and application platform.**
 
-The project is being developed using a Java-first automation architecture, with Selenium WebDriver, Cucumber BDD, TestNG, Selenium Grid, Docker, and AI-powered capabilities planned for future development.
+![Java 17](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk)
+![Selenium](https://img.shields.io/badge/Selenium-4.43.0-43B02A?style=flat-square&logo=selenium)
+![TestNG](https://img.shields.io/badge/TestNG-7.12.0-FF6C37?style=flat-square)
+![Cucumber](https://img.shields.io/badge/Cucumber-7.27.2-23D96C?style=flat-square&logo=cucumber)
+![Docker](https://img.shields.io/badge/Docker-Selenium_Grid-2496ED?style=flat-square&logo=docker)
 
----
+</div>
 
-## 🎯 Project Vision
+## Project Vision
 
-Job seekers often spend significant time searching multiple job portals, comparing job descriptions, checking eligibility, filling application forms, and tracking application statuses.
+SmartJob AI is an in-development project intended to simplify job discovery and application management. The long-term concept is a centralized assistant that can discover relevant vacancies, analyze job descriptions against a candidate profile, identify duplicate listings and help manage application workflows.
 
-SmartJob AI aims to bring these activities together into one intelligent platform.
+**The current repository is primarily an automation foundation.** Full job-portal integrations, AI matching, application submission workflows and cloud/mobile services are roadmap items, not completed product capabilities.
 
-### Target Capabilities
+## Current Implementation
 
-- Multi-portal job discovery.
-- Intelligent job matching based on candidate profiles.
-- Automated job description analysis.
-- Duplicate job detection.
-- Resume and candidate profile management.
-- AI-assisted application form completion.
-- Application status tracking.
-- Cloud-based scheduled job searches.
-- Centralized dashboard and mobile access.
-- Notifications for relevant job opportunities.
+The repository currently focuses on reusable Java browser automation infrastructure.
 
-**Long-term objective:** Build an intelligent job-search assistant that can operate independently in the cloud without requiring the user's computer or mobile device to remain switched on.
+| Component | Current state |
+|---|---|
+| Java 17 and Maven project | Implemented |
+| Selenium WebDriver 4.43.0 | Implemented |
+| DriverFactory and DriverManager | Implemented |
+| ThreadLocal WebDriver | Implemented |
+| BrowserContext | Implemented |
+| Chrome, Firefox and Edge configuration | Implemented |
+| Cucumber BDD and TestNG integration | Implemented |
+| Page Object Model | Implemented |
+| Cucumber Hooks | Implemented |
+| Parallel execution foundation | Implemented |
+| Selenium Grid and Docker Compose setup | Implemented |
+| Log4j2 logging | Implemented |
+| Centralized configuration | Implemented |
+| `JobListing` and `JobSearchCriteria` models | Implemented |
+| `JobPortal` abstraction | Implemented |
 
----
+## Planned Product Capabilities
 
-## 🏗️ Current Implementation
+| Planned area | Intended capability |
+|---|---|
+| Job discovery | Connect to supported job sources and collect relevant listings |
+| Portal adapters | Add maintainable integrations for supported portals |
+| Job normalization | Convert listings into a common model |
+| Duplicate detection | Identify repeated vacancies |
+| Candidate profile | Store skills, experience, location and preferences |
+| Job matching | Compare job requirements with candidate profiles |
+| AI job analysis | Summarize job descriptions and explain match factors |
+| Resume management | Manage candidate resumes and versions |
+| Application assistance | Help prepare application forms and answers |
+| Application tracking | Record application status and outcomes |
+| Backend | Add Spring Boot services and APIs |
+| Persistence | Store job and application data in MySQL |
+| Scheduling | Run searches in a cloud environment |
+| Notifications | Notify users about relevant opportunities |
+| Mobile access | Provide Android and iOS interfaces |
 
-The project currently focuses on building a scalable and reusable browser automation foundation.
+Portal integrations and automation must follow each platform's terms, supported APIs and access policies.
 
-### Implemented Features
+## Technology Stack
 
-| Feature | Description | Status |
-|---|---|---|
-| Java 17 | Primary development language | Implemented |
-| Selenium WebDriver | Browser automation | Implemented |
-| DriverFactory | Centralized browser creation | Implemented |
-| ThreadLocal WebDriver | Thread-safe browser management | Implemented |
-| BrowserContext | Thread-specific browser configuration | Implemented |
-| Cross-browser testing | Chrome, Firefox and Edge | Implemented |
-| Cucumber BDD | Feature-based test scenarios | Implemented |
-| TestNG Integration | Test execution and suite management | Implemented |
-| Page Object Model | Reusable page interaction methods | Implemented |
-| Cucumber Hooks | Browser setup, teardown and screenshots | Implemented |
-| Parallel execution | Concurrent browser execution | Implemented |
-| Selenium Grid | Remote browser execution | Implemented |
-| Docker Compose | Selenium Grid infrastructure | Implemented |
-| Log4j2 | Application and execution logging | Implemented |
-| Configuration management | Centralized execution settings | Implemented |
-| Job data models | JobListing and JobSearchCriteria | Implemented |
-| JobPortal abstraction | Foundation for portal integrations | Implemented |
+### Current repository
 
-### Planned Features
-
-| Feature | Description | Status |
-|---|---|---|
-| Naukri integration | Job discovery through supported access methods | Planned |
-| LinkedIn integration | Job discovery through supported access methods | Planned |
-| Additional job portals | Extensible portal adapters | Planned |
-| Job matching engine | Match jobs against candidate profiles | Planned |
-| AI job analysis | Analyze job descriptions and requirements | Planned |
-| Duplicate detection | Identify duplicate job listings | Planned |
-| Resume management | Manage multiple candidate resumes | Planned |
-| Application automation | Assist with application workflows | Planned |
-| Application tracking | Track application progress and outcomes | Planned |
-| MySQL persistence | Store job listings and application history | Planned |
-| Spring Boot backend | Centralized REST API and orchestration | Planned |
-| Cloud scheduling | Run searches independently of local devices | Planned |
-| Mobile application | Android and iOS access | Planned |
-| Notifications | Alert users about relevant opportunities | Planned |
-
----
-
-## 🧰 Technology Stack
-
-### Backend and Programming
 - Java 17
 - Maven
-- Spring Boot (planned)
-- MySQL (planned persistence layer)
-
-### Automation
 - Selenium WebDriver 4.43.0
 - TestNG 7.12.0
-- Cucumber BDD 7.27.2
+- Cucumber 7.27.2
 - Page Object Model
-- ThreadLocal
-- Selenium Grid
-
-### Infrastructure
-- Docker
-- Docker Compose
-- Selenium Hub
-- Chrome Node
-- Edge Node
-
-### Logging and Data Processing
-- Apache Log4j2 2.24.3
+- ThreadLocal WebDriver
+- Selenium Grid and Docker Compose
+- Log4j2 2.24.3
 - Jackson 2.19.2
 
-### Future Development
-- AI-powered job matching
-- REST API integrations
-- Cloud infrastructure
-- Mobile application development
-- Intelligent automation workflows
+### Planned technologies
 
----
+- Spring Boot backend
+- MySQL persistence
+- AI/LLM-based job description analysis
+- Cloud scheduling and background processing
+- Mobile application technology
 
-## 🏛️ Current Architecture
+These planned technologies should not be interpreted as currently integrated modules.
 
-The existing project follows a layered automation architecture.
+## Current Automation Architecture
 
 ```text
 SmartJobAI
 │
-├── Configuration Layer
+├── Configuration
 │   └── ConfigReader
-│
-├── Driver Management Layer
+├── Driver Management
+│   ├── BrowserContext
 │   ├── DriverFactory
-│   ├── DriverManager
-│   └── BrowserContext
-│
-├── Page Object Layer
-│   ├── BasePage
-│   └── JobSearchPage
-│
-├── Model Layer
+│   └── DriverManager
+├── Models
 │   ├── JobListing
 │   └── JobSearchCriteria
-│
-├── Portal Abstraction Layer
+├── Page Objects
+│   ├── BasePage
+│   └── JobSearchPage
+├── Portal Abstraction
 │   └── JobPortal
-│
-└── Test Automation Layer
+└── Test Automation
     ├── Hooks
     ├── TestRunner
     ├── JobSearchSteps
     └── job_search.feature
 ```
 
-### Execution Flow
+### Test execution flow
 
 ```text
-TestNG Suite
-     |
-     v
-TestRunner
-     |
-     v
-Cucumber Engine
-     |
-     v
-Hooks
-     |
-     v
-Step Definitions
-     |
-     v
-Page Objects
-     |
-     v
-DriverFactory
-     |
-     v
-DriverManager
-     |
-     v
-Selenium WebDriver
-     |
-     v
-Browser / Selenium Grid
+TestNG Suite -> Cucumber Runner -> Cucumber Engine
+      -> Hooks -> Step Definitions -> Page Objects
+      -> DriverFactory / DriverManager
+      -> Selenium WebDriver -> Local Browser or Grid
 ```
 
-### Architecture Highlights
+### Architecture notes
 
-**1. DriverFactory**
+- **DriverFactory:** centralizes browser creation and execution-mode configuration.
+- **DriverManager:** uses `ThreadLocal<WebDriver>` to maintain a separate driver reference per parallel thread.
+- **BrowserContext:** keeps browser-specific execution context isolated by thread.
+- **Page Object Model:** separates browser interactions from test steps.
+- **Cucumber Hooks:** provide scenario-level setup and teardown, including failure handling where configured.
+- **TestNG/Cucumber:** integrates scenarios through the Cucumber TestNG runner.
 
-Responsible for browser initialization and configuration.
+## Cross-Browser and Grid Execution
 
-Supports local browser execution and remote execution through Selenium Grid.
-
-**2. DriverManager**
-
-Uses `ThreadLocal<WebDriver>` to maintain independent WebDriver instances for parallel execution threads.
-
-**3. BrowserContext**
-
-Maintains browser selection separately for each execution thread.
-
-**4. Page Object Model**
-
-Encapsulates browser interactions into reusable page classes.
-
-**5. Cucumber Hooks**
-
-Handles scenario-level browser initialization, teardown, and failure screenshots.
-
-**6. TestNG and Cucumber Integration**
-
-Uses `AbstractTestNGCucumberTests` to execute Cucumber scenarios through TestNG.
-
----
-
-## 🌐 Cross-Browser and Parallel Execution
-
-SmartJob AI's automation foundation supports execution across multiple browsers.
-
-The default TestNG suite is configured for:
-
-- Google Chrome
-- Mozilla Firefox
-- Microsoft Edge
-
-The framework uses TestNG parallel execution and ThreadLocal browser management to isolate browser sessions.
-
-### Selenium Grid Architecture
-
-Docker Compose is used to provision the Selenium Grid infrastructure.
+The automation foundation is configured for Chrome, Firefox and Microsoft Edge. Docker Compose provisions a Selenium Grid environment with a Hub and browser nodes.
 
 ```text
-                 TestNG Runner
-                      |
-                      |
-                Selenium Client
-                      |
-                      v
+              TestNG / Cucumber
+                     |
+              Selenium Client
+                     |
                 Selenium Hub
-                 Port: 4444
-                      |
-             -------------------
-             |                 |
-             v                 v
-        Chrome Node        Edge Node
+                 Port 4444
+                     |
+             +-------+-------+
+             |               |
+        Chrome Node       Edge Node
 ```
 
-The current Docker configuration includes:
-
-- Selenium Hub
-- Chrome Node
-- Edge Node
-- Dedicated Docker network
-- Browser session limits
-
-The Grid suite is configured separately from local browser execution.
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 SmartJobAI/
-│
 ├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/smartjobai/
-│   │   │       ├── config/
-│   │   │       │   └── ConfigReader.java
-│   │   │       │
-│   │   │       ├── driver/
-│   │   │       │   ├── BrowserContext.java
-│   │   │       │   ├── DriverFactory.java
-│   │   │       │   └── DriverManager.java
-│   │   │       │
-│   │   │       ├── models/
-│   │   │       │   ├── JobListing.java
-│   │   │       │   └── JobSearchCriteria.java
-│   │   │       │
-│   │   │       ├── pages/
-│   │   │       │   ├── BasePage.java
-│   │   │       │   └── JobSearchPage.java
-│   │   │       │
-│   │   │       └── portals/
-│   │   │           └── JobPortal.java
-│   │   │
-│   │   └── resources/
-│   │       ├── config.properties
-│   │       └── log4j2.xml
-│   │
+│   ├── main/java/com/smartjobai/
+│   │   ├── config/
+│   │   ├── driver/
+│   │   ├── models/
+│   │   ├── pages/
+│   │   └── portals/
+│   ├── main/resources/
+│   │   ├── config.properties
+│   │   └── log4j2.xml
 │   └── test/
-│       ├── java/
-│       │   └── com/smartjobai/
-│       │       ├── hooks/
-│       │       │   └── Hooks.java
-│       │       │
-│       │       ├── runners/
-│       │       │   └── TestRunner.java
-│       │       │
-│       │       └── stepdefinitions/
-│       │           └── JobSearchSteps.java
-│       │
-│       └── resources/
-│           └── features/
-│               └── job_search.feature
-│
+│       ├── java/com/smartjobai/
+│       │   ├── hooks/
+│       │   ├── runners/
+│       │   └── stepdefinitions/
+│       └── resources/features/
 ├── docker-compose.yml
 ├── pom.xml
 ├── testng.xml
@@ -310,222 +175,89 @@ SmartJobAI/
 └── README.md
 ```
 
----
+## Getting Started
 
-## ⚙️ Prerequisites
-
-Install the following software:
-
-- JDK 17 or later
-- Apache Maven 3.9+
-- Google Chrome
-- Mozilla Firefox
-- Microsoft Edge
-- Docker Desktop
-- Git
-
-An IDE such as Eclipse or IntelliJ IDEA is recommended.
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the Repository
+**Prerequisites:** JDK 17+, Maven 3.9+, Git, browser(s) and Docker Desktop for Grid execution.
 
 ```bash
 git clone https://github.com/Danish1029/SmartJobAI.git
-```
-
-### 2. Navigate to the Project
-
-```bash
 cd SmartJobAI
-```
-
-### 3. Build the Project
-
-```bash
 mvn clean compile
 ```
 
-### 4. Run Local Cross-Browser Tests
+### Run local tests
 
 ```bash
 mvn clean test
 ```
 
-The default TestNG suite is `testng.xml`.
-
-### 5. Start Selenium Grid
+### Start Selenium Grid
 
 ```bash
 docker compose up -d
-```
-
-Check the running containers:
-
-```bash
 docker compose ps
 ```
 
-Open the Selenium Grid interface:
+Grid console: `http://localhost:4444`
 
-```text
-http://localhost:4444
-```
-
-### 6. Run Tests Through Selenium Grid
+### Run the Grid suite
 
 ```bash
 mvn clean test -DsuiteXmlFile=testng-grid.xml -DexecutionMode=remote -DgridUrl=http://localhost:4444
 ```
 
-### 7. Stop Selenium Grid
+### Stop Grid
 
 ```bash
 docker compose down
 ```
 
----
+Confirm the exact Maven property names in the current project configuration if your local branch uses different names.
 
-## ⚙️ Configuration
+## Configuration
 
-Execution settings are maintained in:
-
-```text
-src/main/resources/config.properties
-```
-
-Example:
+Execution settings are maintained in `src/main/resources/config.properties`.
 
 ```properties
-# Browser selection
 browser=chrome
-
-# Application URL
 url=https://www.google.com
-
-# Execution mode: local or remote
 executionMode=local
-
-# Selenium Grid URL
 gridUrl=http://localhost:4444
-
-# Browser settings
 headless=false
-
-# Explicit wait timeout
 explicitWait=15
 ```
 
-System properties can override configuration values during Maven execution.
+System properties can override configuration values where supported by the framework.
 
----
+## Development Roadmap
 
-## 🛣️ Development Roadmap
+1. **Automation foundation:** Java, Selenium, TestNG, Cucumber, POM, ThreadLocal and Grid.
+2. **Job-source integration:** supported portal adapters, listing extraction and normalization.
+3. **Job intelligence:** candidate profiles, resume processing, job-description analysis and relevance scoring.
+4. **Application management:** application assistance, status tracking and outcome verification.
+5. **Backend and cloud:** Spring Boot APIs, persistence, secure credentials and scheduled execution.
+6. **Mobile experience:** Android/iOS access, application history and notifications.
 
-SmartJob AI is being developed incrementally.
+## Security and Responsible Automation
 
-### Phase 1: Automation Foundation
-- Java and Maven project setup
-- Selenium WebDriver architecture
-- ThreadLocal browser management
-- Cucumber BDD integration
-- TestNG integration
-- Cross-browser execution
-- Selenium Grid and Docker
+- Respect the terms of service, access policies and rate limits of external platforms.
+- Prefer official APIs and explicitly authorized integration methods.
+- Do not bypass CAPTCHA, OTP, MFA or other access controls.
+- Protect candidate personal information and credentials.
+- Never invent candidate skills, experience, employment history or application answers.
+- Require user review for uncertain application responses and final submission.
+- Verify outcomes before recording an application as submitted.
 
-### Phase 2: Job Portal Integration
-- Portal adapter architecture
-- Authorized job-source integrations
-- Job discovery and extraction
-- Job listing normalization
-- Duplicate detection
+## Project Status
 
-### Phase 3: Intelligent Job Matching
-- Candidate profile management
-- Resume processing
-- Job description analysis
-- Skill and experience matching
-- Job relevance scoring
+**Status: Active Development**
 
-### Phase 4: Application Management
-- Application workflow automation
-- Form field identification
-- AI-assisted form completion
-- Application status tracking
-- Submission verification
+The current repository provides the Java browser-automation foundation, Cucumber and TestNG integration, browser management, cross-browser configuration and Docker-based Selenium Grid setup.
 
-### Phase 5: Backend and Cloud
-- Spring Boot REST API
-- Database integration
-- Cloud-based scheduling
-- Background job execution
-- Secure credential management
+Job-portal connectors, AI matching, application workflows, Spring Boot services, persistent application tracking, cloud scheduling and mobile applications remain planned development.
 
-### Phase 6: Mobile Application
-- Android application
-- iOS application
-- Job search dashboard
-- Application history
-- Notifications
+## Author
 
----
+**Danish Akhtar Ansari** · Automation Test Engineer
 
-## 🔐 Security and Responsible Automation
-
-SmartJob AI is intended to operate within the rules and access policies of supported platforms.
-
-Important principles:
-
-- Respect website terms of service and rate limits.
-- Use authorized APIs and supported access methods.
-- Do not bypass CAPTCHA, OTP, MFA, or other security controls.
-- Protect candidate information and account credentials.
-- Never fabricate candidate qualifications or employment history.
-- Require user confirmation for sensitive or ambiguous application answers and final submission where appropriate.
-- Verify application outcomes before marking an application as submitted.
-
----
-
-## 👨‍💻 Development Philosophy
-
-The project follows these engineering principles:
-
-- Modular architecture
-- Reusable components
-- Separation of concerns
-- Thread-safe execution
-- Scalable browser automation
-- Configuration-driven execution
-- Maintainable code
-- Responsible automation
-- Incremental feature development
-
-Java is the primary development language. TypeScript and Python may be introduced where they provide a practical advantage for future application and AI components.
-
----
-
-## 📌 Current Project Status
-
-**Development Status:** Active Development
-
-The current repository contains the Java-based automation foundation, Cucumber BDD and TestNG integration, browser management, cross-browser execution configuration, and Docker-based Selenium Grid setup.
-
-Job portal integrations, AI matching, application workflows, backend services, cloud deployment, and mobile applications are part of the planned development roadmap.
-
----
-
-## 📫 Repository
-
-**GitHub:** https://github.com/Danish1029/SmartJobAI
-
-**Project:** SmartJob AI
-
-**Primary Language:** Java
-
-**Category:** Test Automation | AI-Assisted Job Search | Browser Automation | Cloud Automation
-
----
-
-⭐ If you find this project interesting, feel free to explore the repository and follow its development.
+[GitHub](https://github.com/Danish1029) · [LinkedIn](https://www.linkedin.com/in/danish-akhtar-ansari-mob917004033922/)
